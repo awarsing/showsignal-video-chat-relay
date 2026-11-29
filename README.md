@@ -17,6 +17,23 @@ scripts, lives in this public repository under the upstream licences.
 | [`chat/`](chat/) | Social Stream deployment | not built yet; `chat.showsignal.app` is reserved |
 | [`docs/`](docs/) | How ShowSignal connects, and how the source offer works | |
 
+## Thanks
+
+This relay exists because of Steve Seguin's work. He wrote
+[VDO.Ninja](https://github.com/steveseguin/vdo.ninja) and
+[Social Stream Ninja](https://github.com/steveseguin/social_stream) and has
+kept them free and open source for years. Because of that, a small show can
+bring remote guests and audience chat into OBS without paying for a studio
+service, and projects like this one can build on his code in the open.
+
+Thank you, Steve, for building this software and for sharing it with the
+open source community.
+
+If these tools help you, consider
+[supporting his work](https://github.com/sponsors/steveseguin). ShowSignal and
+Three Things Media are not affiliated with or endorsed by Steve Seguin or
+VDO.Ninja.
+
 ## Deploy the video relay
 
 The operator runbook is [`vdo/docs/runbook.md`](vdo/docs/runbook.md). In short:
