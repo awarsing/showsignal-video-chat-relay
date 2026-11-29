@@ -1,0 +1,10 @@
+[nginx-vdo-ws]
+enabled   = true
+backend   = polling
+port      = http,https
+filter    = nginx-vdo-ws
+logpath   = /var/log/nginx/vdo.access.log
+maxretry  = 12
+findtime  = 1m
+bantime   = 5m
+banaction = f2b-vdo

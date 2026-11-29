@@ -1,0 +1,19 @@
+# coturn for VDO.Ninja. Ephemeral credentials only (TURN REST API):
+# username is "<unix-expiry>:<label>" and the credential is
+# base64(hmac-sha1(static-auth-secret, username)).
+listening-port=${TURN_PORT}
+fingerprint
+use-auth-secret
+static-auth-secret=${TURN_STATIC_SECRET}
+realm=${TURN_REALM}
+min-port=${TURN_MIN_PORT}
+max-port=${TURN_MAX_PORT}
+no-multicast-peers
+no-cli
+no-tls
+no-dtls
+simple-log
+log-file=/var/log/turnserver/turnserver.log
+total-quota=100
+user-quota=12
+stale-nonce=600

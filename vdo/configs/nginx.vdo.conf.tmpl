@@ -1,0 +1,104 @@
+server {
+    listen 80;
+    listen [::]:80;
+    server_name ${VDO_HOSTNAME};
+    return 301 https://${VDO_HOSTNAME}$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    server_name ${VDO_HOSTNAME};
+
+    ssl_certificate     /etc/letsencrypt/live/${VDO_HOSTNAME}/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/${VDO_HOSTNAME}/privkey.pem;
+    include /etc/letsencrypt/options-ssl-nginx.conf;
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
+
+    root ${VDO_WWW_ROOT};
+    index index.html;
+
+    access_log /var/log/nginx/vdo.access.log;
+    error_log  /var/log/nginx/vdo.error.log;
+
+    # The instance is private: a shared site password gates the app and /ws.
+    # OBS Browser Sources can pass it as https://user:pass@${VDO_HOSTNAME}/...
+    auth_basic "${VDO_HOSTNAME}";
+    auth_basic_user_file /etc/nginx/.htpasswd-vdo;
+
+    charset utf-8;
+    client_max_body_size 25m;
+
+    # Certbot renews over HTTP-01 against this path; it must stay open.
+    location ^~ /.well-known/acme-challenge/ {
+        auth_basic off;
+        root ${VDO_WWW_ROOT};
+        try_files $uri =404;
+    }
+
+    # The bare app root is not an entry point: every legitimate visit carries
+    # a ?room= parameter. Without one, return 404 so a guessed hostname does
+    # not advertise a usable app.
+    location = / {
+        if ($vdo_entry_denied) {
+            return 404;
+        }
+        try_files /index.html =404;
+    }
+
+    location / {
+        # Upstream serves its utility pages extensionless (/speedtest,
+        # /monitor?sid=...). The vendored snapshot is flat files, so try the
+        # .html twin before falling back to the app shell.
+        try_files $uri $uri.html $uri/ /index.html;
+    }
+
+    # Static assets cache hard; the app shell must never be cached, or a
+    # redeployed frontend keeps serving stale JavaScript.
+    location ~* \.(?:js|css|png|jpg|jpeg|gif|svg|ico|woff2?|mp3|wav|webm|mp4)$ {
+        expires 30d;
+        add_header Cache-Control "public, max-age=2592000";
+        try_files $uri =404;
+    }
+
+    location = /index.html {
+        if ($vdo_entry_denied) {
+            return 404;
+        }
+        add_header Cache-Control "no-cache, must-revalidate";
+    }
+
+    # AGPL source offer: the relay commit and the upstream commits this
+    # deployment was built from, written by install-remote.sh. It sits behind
+    # the site password like the app, so it reaches the people who can use the
+    # app and an anonymous request still learns nothing about the host. Not
+    # cached, so it always names the commit the app shell was patched with.
+    location = /SOURCE.txt {
+        default_type text/plain;
+        add_header Cache-Control "no-cache, must-revalidate";
+        add_header X-Content-Type-Options nosniff always;
+        try_files $uri =404;
+    }
+
+    # VDO.Ninja handshake (WebSocket) -> local signaling server.
+    # Rate limits come from /etc/nginx/conf.d/vdo-limits.conf.
+    location /ws {
+        limit_req zone=vdo_ws_req burst=24 nodelay;
+        limit_conn vdo_ws_conn 24;
+        limit_req_status 429;
+        limit_conn_status 429;
+
+        proxy_pass http://127.0.0.1:${VDO_SIGNAL_PORT};
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_read_timeout 3600s;
+        proxy_send_timeout 3600s;
+        proxy_buffering off;
+    }
+
+    add_header X-Content-Type-Options nosniff always;
+    add_header Referrer-Policy strict-origin-when-cross-origin always;
+}

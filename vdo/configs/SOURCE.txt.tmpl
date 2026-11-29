@@ -1,0 +1,21 @@
+Source code for the software running on ${VDO_HOSTNAME}
+
+This site runs VDO.Ninja and its handshake server, both licensed under the
+GNU Affero General Public License, version 3, with the patches from the relay
+repository named below. The patches are licensed under the same terms.
+
+Relay repository (configuration, deploy scripts, patches) at the deployed commit:
+  ${RELAY_REPO_URL}/tree/${RELAY_COMMIT}
+
+Upstream components at the deployed commits:
+  VDO.Ninja front end
+    https://github.com/steveseguin/vdo.ninja/tree/${VDO_FRONTEND_COMMIT}
+  Handshake server
+    https://github.com/Dishwasha/websocket_server/tree/${VDO_SIGNAL_COMMIT}
+
+Patches applied at install, from the relay repository:
+  vdo/scripts/patch-frontend-wss.mjs     front end: address of the handshake server
+  vdo/scripts/patch-frontend-source.mjs  front end: the Source link
+  vdo/scripts/patch-signal-server.mjs    handshake server: plain HTTP on localhost behind nginx
+
+Licence text: ${RELAY_REPO_URL}/blob/${RELAY_COMMIT}/LICENSE

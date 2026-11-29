@@ -1,0 +1,6 @@
+[Definition]
+actionstart = /usr/local/bin/f2b-vdo-set.sh start
+actionstop  = /usr/local/bin/f2b-vdo-set.sh stop
+actioncheck = /usr/sbin/nft list table inet f2b-vdo >/dev/null 2>&1
+actionban   = /usr/local/bin/f2b-vdo-set.sh add <ip>
+actionunban = /usr/local/bin/f2b-vdo-set.sh del <ip>

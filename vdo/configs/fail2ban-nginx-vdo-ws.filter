@@ -1,0 +1,4 @@
+[Definition]
+
+failregex = ^<HOST> - .*"(GET|POST) /ws[^"]*" 429
+ignoreregex =

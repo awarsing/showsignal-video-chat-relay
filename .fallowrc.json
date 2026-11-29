@@ -1,0 +1,5 @@
+{
+  "$schema": "https://raw.githubusercontent.com/fallow-rs/fallow/main/schema.json",
+  "entry": ["vdo/scripts/*.mjs", "tools/check-syntax.mjs", "tools/render-fixture.mjs", "test/*.test.mjs"],
+  "ignorePatterns": ["**/build/**", "**/coverage/**"]
+}

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema-jsonc.json",
+  // Every entry is a standalone command: the deploy scripts run the vdo
+  // scripts on the host, package.json runs the tools, and node --test runs
+  // the tests.
+  "entry": ["vdo/scripts/*.mjs", "tools/check-syntax.mjs", "tools/render-fixture.mjs", "test/*.test.mjs"],
+  "project": ["**/*.mjs"]
+}

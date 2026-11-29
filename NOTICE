@@ -1,0 +1,60 @@
+ShowSignal video and chat relay
+https://github.com/awarsing/showsignal-video-chat-relay
+
+This repository holds deployment configuration, deploy scripts, and patches. It
+does not contain a copy of the upstream software: the deploy scripts fetch each
+upstream component from its public repository at the commit pinned below and
+apply the patches on the host.
+
+Everything in this repository, including the patches, is licensed under the GNU
+Affero General Public License, version 3 (AGPL-3.0). The full text is in
+LICENSE.
+
+
+Upstream components
+===================
+
+VDO.Ninja front end
+  Repository: https://github.com/steveseguin/vdo.ninja
+  Licence:    AGPL-3.0
+  Pinned at:  704aa88f5496c5877a414ee9d6d36f3d0e78ed2f
+  Use:        served to guests, hosts, and OBS from the deployment's web root
+  Patches:    vdo/scripts/patch-frontend-wss.mjs sets the address of the
+              self-hosted handshake server in index.html.
+              vdo/scripts/patch-frontend-source.mjs adds the Source link to
+              index.html.
+
+VDO.Ninja handshake server (websocket_server)
+  Repository: https://github.com/Dishwasha/websocket_server
+  Licence:    AGPL-3.0
+  Pinned at:  f8e569b224de50eea7ad214c09bf94fddb72a088
+  Use:        runs on the host as the vdo-signal service behind nginx
+  Patches:    vdo/scripts/patch-signal-server.mjs replaces the built-in HTTPS
+              listener on port 443 with plain HTTP on localhost, because nginx
+              terminates TLS.
+
+Social Stream Ninja
+  Repository: https://github.com/steveseguin/social_stream
+  Licence:    GPL-3.0
+  Pinned at:  not deployed yet; no commit is pinned
+  Use:        reserved for the chat relay under chat/
+
+The pins for the deployed components are set in vdo/pins.env. That file and
+this one change together.
+
+
+Source offer for a running deployment
+=====================================
+
+The deployed front end shows a Source link to this repository at the exact
+commit that was deployed, and serves /SOURCE.txt with that commit and the
+upstream commits above. See docs/source-offer.md.
+
+
+Software installed from the host's package manager
+==================================================
+
+The installer also uses unmodified packages from the Ubuntu archive (coturn,
+nginx, fail2ban, nftables, certbot) and the handshake server's npm dependencies
+(express, ws, cors). They are installed from their own distribution channels
+under their own licences and are not part of this repository.

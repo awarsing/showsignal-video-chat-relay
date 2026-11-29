@@ -1,0 +1,17 @@
+# Temporary vhost used only to satisfy the ACME HTTP-01 challenge
+# before a certificate exists. Replaced by nginx.vdo.conf.
+server {
+    listen 80;
+    listen [::]:80;
+    server_name ${VDO_HOSTNAME};
+
+    root ${VDO_WWW_ROOT};
+
+    location /.well-known/acme-challenge/ {
+        try_files $uri =404;
+    }
+
+    location / {
+        return 404;
+    }
+}

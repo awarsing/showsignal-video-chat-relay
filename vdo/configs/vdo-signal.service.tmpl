@@ -1,0 +1,17 @@
+[Unit]
+Description=VDO.Ninja handshake server (${VDO_HOSTNAME})
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/vdo-signal
+ExecStart=/usr/bin/node /opt/vdo-signal/vdoninja.js
+Restart=always
+RestartSec=3
+User=www-data
+Group=www-data
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

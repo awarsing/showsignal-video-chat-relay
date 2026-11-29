@@ -1,0 +1,18 @@
+# The repository has no dependencies. The lockfile exists so the platform gate
+# can audit it, and these settings keep the platform's supply-chain floor in
+# force if a dependency is ever added.
+storeDir: .pnpm-store
+nodeLinker: isolated
+dedupeDirectDeps: true
+minimumReleaseAge: 4320
+minimumReleaseAgeStrict: true
+minimumReleaseAgeIgnoreMissingTime: false
+trustPolicy: no-downgrade
+trustPolicyIgnoreAfter: 43200
+blockExoticSubdeps: true
+strictDepBuilds: true
+dangerouslyAllowAllBuilds: false
+savePrefix: ''
+resolutionMode: time-based
+engineStrict: true
+pmOnFail: download

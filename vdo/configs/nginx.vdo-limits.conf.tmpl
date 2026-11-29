@@ -1,0 +1,28 @@
+# Rate/connection limits for the self-hosted VDO.Ninja handshake endpoint,
+# plus the entry-point maps used by the vhost. Must live in the http{} context.
+limit_req_zone  $binary_remote_addr zone=vdo_ws_req:10m  rate=8r/s;
+limit_conn_zone $binary_remote_addr zone=vdo_ws_conn:10m;
+
+# Entry points. A link to the app always carries one of VDO's entry
+# parameters: room for a room link, push/view for the embedded publisher and
+# viewer iframes that the upstream speedtest and check pages build, and
+# director for a director room. The bare root only opens with the operator
+# token. The last map composes the two flags because nginx cannot test two
+# variables in a single if().
+#
+# Note that valueless flags such as &scene and &solo set nothing here, which
+# is why they are not listed; every real link also carries room or view.
+map "$arg_room$arg_push$arg_view$arg_director" $vdo_entry_ok {
+    default 1;
+    ""      0;
+}
+
+map $arg_op $vdo_op_ok {
+    default                 0;
+    "${VDO_OPERATOR_TOKEN}" 1;
+}
+
+map "$vdo_entry_ok$vdo_op_ok" $vdo_entry_denied {
+    default 0;
+    "00"    1;
+}

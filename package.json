@@ -1,0 +1,29 @@
+{
+  "name": "@threethingsmedia/showsignal-video-chat-relay",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Self-hosted VDO.Ninja video relay and Social Stream chat relay that ShowSignal connects to by configuration.",
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/awarsing/showsignal-video-chat-relay"
+  },
+  "packageManager": "pnpm@12.4.1+sha512.2e81e399d73fe8390dab25e06aa788ab7a5908248d2f5a370f82b481147a6a7a367bf8048f9a6fdb6460f21a66f0542dedb8b94ca2c8723596741920b1656d4c",
+  "engines": {
+    "node": ">=24.11.0 <25",
+    "pnpm": "12.4.1"
+  },
+  "scripts": {
+    "check": "node ${TTM_PLATFORM_ROOT:-../..}/local-quality/repo-quality.mjs --mode fast",
+    "check:docs": "node ${TTM_PLATFORM_ROOT:-../..}/local-quality/repo-quality.mjs --mode docs",
+    "quality": "node ${TTM_PLATFORM_ROOT:-../..}/local-quality/repo-quality.mjs --mode full",
+    "format": "node ${TTM_PLATFORM_ROOT:-../..}/local-quality/run-tool.mjs biome format --write .",
+    "format:check": "node ${TTM_PLATFORM_ROOT:-../..}/local-quality/run-tool.mjs biome format . && git diff --check",
+    "lint": "node ${TTM_PLATFORM_ROOT:-../..}/local-quality/run-tool.mjs biome lint --error-on-warnings . && node tools/check-syntax.mjs",
+    "type-check": "node ${TTM_PLATFORM_ROOT:-../..}/local-quality/run-tool.mjs tsc -p .",
+    "test": "NODE_V8_COVERAGE=coverage/v8 node --test 'test/*.test.mjs'",
+    "build": "node tools/render-fixture.mjs",
+    "fallow:audit": "node ${TTM_PLATFORM_ROOT:-../..}/local-quality/fallow-audit.mjs --coverage coverage/v8",
+    "knip:strict": "node ${TTM_PLATFORM_ROOT:-../..}/local-quality/run-tool.mjs knip --include files,exports,types,dependencies,unlisted,binaries,duplicates"
+  }
+}
